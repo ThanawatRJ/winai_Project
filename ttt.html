@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f8f8f8; }
+        header { background: #333; color: #fff; padding: 1rem; text-align: center; }
+        .container { max-width: 900px; margin: 2rem auto; background: #fff; padding: 2rem; border-radius: 8px; }
+        .products { display: flex; flex-wrap: wrap; gap: 2rem; }
+        .product { background: #f0f0f0; border-radius: 6px; padding: 1rem; width: 220px; box-sizing: border-box; text-align: center; }
+        .product img { width: 100%; height: 140px; object-fit: cover; border-radius: 4px; }
+        .product h3 { margin: 0.5rem 0; }
+        .product p { margin: 0.5rem 0; }
+        .product button { background: #007bff; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; }
+        .cart { margin-top: 2rem; }
+        .cart h2 { margin-bottom: 1rem; }
+        .cart-list { list-style: none; padding: 0; }
+        .cart-list li { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Online Shop</h1>
+    </header>
+    <div class="container">
+        <section class="products">
+            <div class="product" data-name="T-shirt" data-price="15">
+                <img src="https://via.placeholder.com/200x140?text=T-shirt" alt="T-shirt">
+                <h3>T-shirt</h3>
+                <p>$15.00</p>
+                <button onclick="addToCart('T-shirt', 15)">Add to Cart</button>
+            </div>
+            <div class="product" data-name="Sneakers" data-price="45">
+                <img src="https://via.placeholder.com/200x140?text=Sneakers" alt="Sneakers">
+                <h3>Sneakers</h3>
+                <p>$45.00</p>
+                <button onclick="addToCart('Sneakers', 45)">Add to Cart</button>
+            </div>
+            <div class="product" data-name="Backpack" data-price="30">
+                <img src="https://via.placeholder.com/200x140?text=Backpack" alt="Backpack">
+                <h3>Backpack</h3>
+                <p>$30.00</p>
+                <button onclick="addToCart('Backpack', 30)">Add to Cart</button>
+            </div>
+        </section>
+        <section class="cart">
+            <h2>Shopping Cart</h2>
+            <ul class="cart-list" id="cart-list"></ul>
+            <p><strong>Total: $<span id="cart-total">0.00</span></strong></p>
+        </section>
+    </div>
+    <script>
+        const cart = {};
+
+        function addToCart(name, price) {
+            if (cart[name]) {
+                cart[name].qty += 1;
+            } else {
+                cart[name] = { price, qty: 1 };
+            }
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartList = document.getElementById('cart-list');
+            cartList.innerHTML = '';
+            let total = 0;
+            for (const [name, item] of Object.entries(cart)) {
+                const li = document.createElement('li');
+                li.textContent = `${name} x${item.qty} - $${(item.price * item.qty).toFixed(2)}`;
+                cartList.appendChild(li);
+                total += item.price * item.qty;
+            }
+            document.getElementById('cart-total').textContent = total.toFixed(2);
+        }
+    </script>
+</body>
+</html>

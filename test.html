@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบร้านแอปสโตร์</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    .container {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .menu-card {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .menu-card:hover {
+      transform: scale(1.03);
+      background-color: #ecf0f1;
+    }
+    .menu-card a {
+      text-decoration: none;
+      color: #2980b9;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      background-color: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ระบบบริหารจัดการร้านแอปสโตร์</h1>
+  <p>บริการซ่อมและจำหน่ายอุปกรณ์อิเล็กทรอนิกส์</p>
+</header>
+
+<div class="container">
+  <h2>เมนูสำหรับลูกค้า</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <a href="#">🛠️ ติดตามสถานะการซ่อม</a>
+    </div>
+    <div class="menu-card">
+      <a href="#">🔐 ยืนยันตัวตนลูกค้า</a>
+    </div>
+    <div class="menu-card">
+      <a href="#">🧾 ตรวจสอบประวัติการซ่อม</a>
+    </div>
+    <div class="menu-card">
+      <a href="#">⚙️ เลือกอะไหล่/ชิ้นส่วนที่ต้องการ</a>
+    </div>
+    <div class="menu-card">
+      <a href="#">💬 แสดงความคิดเห็นต่อร้าน</a>
+    </div>
+    <div class="menu-card">
+      <a href="#">📲 รับการแจ้งเตือน/สถานะผ่านระบบ</a>
+    </div>
+    <div class="menu-card">
+      <a href="#">🛒 สินค้าและอุปกรณ์เสริม</a>
+    </div>
+    <div class="menu-card">
+      <a href="#">📊 รายงาน/สรุปบริการ (สำหรับเจ้าของ)</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 ร้านแอปสโตร์ | เปิดทุกวัน 08:00–21:00 น. (หยุดวันนักขัตฤกษ์)</p>
+</footer>
+
+</body>
+</html>

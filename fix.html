@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>บริการซ่อมอุปกรณ์ - ร้านแอปสโตร์</title>
+  <style>
+    :root {
+      --primary-color: #2c3e50;
+      --secondary-color: #3498db;
+      --success-color: #2ecc71;
+      --danger-color: #e74c3c;
+      --light-color: #f9f9f9;
+      --dark-color: #333;
+      --gray-color: #ddd;
+    }
+    
+    body {
+      font-family: 'Kanit', sans-serif;
+      margin: 0;
+      background-color: var(--light-color);
+      color: var(--dark-color);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 8px 8px 0 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .form-container {
+      background-color: white;
+      padding: 2rem;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+    
+    h2 {
+      color: var(--secondary-color);
+      margin-top: 2rem;
+      font-weight: 500;
+      border-bottom: 2px solid var(--secondary-color);
+      padding-bottom: 0.5rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--primary-color);
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid var(--gray-color);
+      border-radius: 4px;
+      font-family: 'Kanit', sans-serif;
+      transition: border-color 0.3s;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--secondary-color);
+      box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .form-row .form-group {
+      flex: 1;
+      margin-bottom: 0;
+    }
+    
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    
+    .submit-btn {
+      background-color: var(--success-color);
+      color: white;
+      border: none;
+      padding: 1rem;
+      width: 100%;
+      border-radius: 4px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+    
+    .submit-btn:hover {
+      background-color: #27ae60;
+      transform: translateY(-2px);
+    }
+    
+    .back-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--secondary-color);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .back-link:hover {
+      color: var(--primary-color);
+      text-decoration: underline;
+    }
+    
+    .required-field::after {
+      content: " *";
+      color: var(--danger-color);
+    }
+    
+    @media (max-width: 600px) {
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+      
+      .container {
+        padding: 0.5rem;
+      }
+      
+      .form-container {
+        padding: 1rem;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>แบบฟอร์มรับบริการซ่อมอุปกรณ์</h1>
+      <p>กรุณากรอกข้อมูลให้ครบถ้วนเพื่อความรวดเร็วในการบริการ</p>
+    </header>
+    
+    <div class="form-container">
+      <form>
+        <h2>ข้อมูลการซ่อม</h2>
+        
+        <div class="form-group">
+          <label for="fixdetail" class="required-field">อาการเสียของโทรศัพท์</label>
+          <input type="text" id="fixdetail" placeholder="เช่น หน้าจอแตก, แบตเตอรี่หมดเร็ว" required>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="model" class="required-field">รุ่นอุปกรณ์</label>
+            <input type="text" id="model" placeholder="เช่น iPhone 13, Samsung Galaxy S21" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="brand">ยี่ห้อ</label>
+            <input type="text" id="brand" placeholder="เช่น Apple, Samsung">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="serial">หมายเลขซีเรียล/IMEI (ถ้ามี)</label>
+          <input type="text" id="serial" placeholder="สามารถตรวจได้จากกล่องหรือในเครื่อง">
+        </div>
+        
+        <div class="form-group">
+          <label for="problem" class="required-field">รายละเอียดอาการเสีย</label>
+          <textarea id="problem" rows="4" placeholder="อธิบายอาการเสียอย่างละเอียด รวมถึงสถานการณ์ที่เกิดขึ้นก่อนเครื่องเสีย" required></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="contact" class="required-field">เบอร์ติดต่อกลับ</label>
+          <input type="tel" id="contact" placeholder="กรุณากรอกเบอร์โทรศัพท์ที่ติดต่อได้" required>
+        </div>
+        <a href="">
+        <button type="submit" class="submit-btn">ส่งคำขอรับบริการ</button>
+        </a>
+        <a href="index.html" class="back-link">← กลับไปหน้าแรก</a>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
